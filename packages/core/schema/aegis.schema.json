@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis-ci.dev/schema/aegis.schema.json",
+  "title": "Aegis configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "checks", "repair", "sandbox", "provider"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "version": { "const": 1 },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "command", "timeoutSeconds"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "command": { "type": "string", "minLength": 1 },
+          "timeoutSeconds": { "type": "integer", "minimum": 1, "maximum": 3600 }
+        }
+      }
+    },
+    "repair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxAttempts",
+        "maxChangedFiles",
+        "maxPatchBytes",
+        "allowedGlobs",
+        "deniedGlobs"
+      ],
+      "properties": {
+        "maxAttempts": { "type": "integer", "minimum": 1, "maximum": 3 },
+        "maxChangedFiles": { "type": "integer", "minimum": 1, "maximum": 50 },
+        "maxPatchBytes": { "type": "integer", "minimum": 1024, "maximum": 1000000 },
+        "allowedGlobs": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "deniedGlobs": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "context": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "maxFiles": { "type": "integer", "minimum": 1, "maximum": 100, "default": 20 },
+        "maxBytes": {
+          "type": "integer",
+          "minimum": 8192,
+          "maximum": 1000000,
+          "default": 120000
+        },
+        "fullFileMaxBytes": {
+          "type": "integer",
+          "minimum": 1024,
+          "maximum": 100000,
+          "default": 8192
+        },
+        "excerptLines": { "type": "integer", "minimum": 10, "maximum": 500, "default": 80 },
+        "forwardDepth": { "type": "integer", "minimum": 0, "maximum": 5, "default": 2 },
+        "reverseDepth": { "type": "integer", "minimum": 0, "maximum": 3, "default": 1 },
+        "sensitiveGlobs": {
+          "type": "array",
+          "items": { "type": "string" },
+          "default": []
+        }
+      }
+    },
+    "sandbox": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "image": { "type": "string", "minLength": 1, "default": "aegis-sandbox:node24" },
+        "networkDuringChecks": { "const": "none", "default": "none" },
+        "cpus": { "type": "number", "minimum": 0.25, "maximum": 16, "default": 2 },
+        "memoryMb": {
+          "type": "integer",
+          "minimum": 256,
+          "maximum": 32768,
+          "default": 2048
+        },
+        "pidsLimit": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 4096,
+          "default": 256
+        },
+        "timeoutSeconds": {
+          "type": "integer",
+          "minimum": 30,
+          "maximum": 3600,
+          "default": 600
+        }
+      }
+    },
+    "provider": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": { "enum": ["openai", "fake", "scripted"], "default": "openai" },
+        "model": { "type": "string", "minLength": 1, "default": "gpt-5.6" },
+        "reasoningEffort": {
+          "enum": ["low", "medium", "high", "xhigh"],
+          "default": "medium"
+        }
+      }
+    }
+  }
+}

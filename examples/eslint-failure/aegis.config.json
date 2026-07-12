@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "checks": [{ "name": "lint", "command": "corepack pnpm lint", "timeoutSeconds": 60 }],
+  "repair": {
+    "maxAttempts": 3,
+    "maxChangedFiles": 3,
+    "maxPatchBytes": 20000,
+    "allowedGlobs": ["src/**", "eslint.config.js"],
+    "deniedGlobs": ["package.json", "pnpm-lock.yaml", ".env*"]
+  },
+  "sandbox": {
+    "image": "aegis-sandbox:node24",
+    "networkDuringChecks": "none",
+    "cpus": 1,
+    "memoryMb": 512,
+    "pidsLimit": 64,
+    "timeoutSeconds": 120
+  },
+  "provider": { "name": "scripted", "model": "fixture", "reasoningEffort": "low" }
+}

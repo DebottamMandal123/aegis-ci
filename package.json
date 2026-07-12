@@ -1,0 +1,40 @@
+{
+  "name": "aegis-ci",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A hardened self-healing CI/CD repair engine for TypeScript and JavaScript projects.",
+  "license": "MIT",
+  "packageManager": "pnpm@11.7.0",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "pnpm --filter \"./packages/*\" -r build",
+    "clean": "pnpm --filter \"./packages/*\" -r clean",
+    "typecheck": "pnpm --filter \"./packages/*\" -r typecheck",
+    "test": "vitest run packages benchmarks --exclude \"**/lib/**\" --exclude \"**/dist/**\"",
+    "test:live-openai": "pnpm build && node scripts/live-openai.mjs",
+    "test:watch": "vitest packages benchmarks --exclude \"**/lib/**\" --exclude \"**/dist/**\"",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "format": "prettier --write .",
+    "action:package": "pnpm --filter @aegis/action package",
+    "package:check": "node scripts/check-packages.mjs",
+    "benchmark": "tsx benchmarks/run.ts"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.22.0",
+    "@types/node": "^22.13.10",
+    "@vercel/ncc": "^0.38.3",
+    "eslint": "^9.22.0",
+    "eslint-config-prettier": "^10.1.1",
+    "fast-check": "^4.0.0",
+    "jest": "^30.4.2",
+    "prettier": "^3.5.3",
+    "tsx": "^4.19.3",
+    "typescript": "^5.8.2",
+    "typescript-eslint": "^8.26.0",
+    "vitest": "^3.0.8"
+  }
+}

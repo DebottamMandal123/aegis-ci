@@ -1,0 +1,41 @@
+name: Aegis Self-Healing CI
+description: Diagnose and safely repair failing TypeScript and JavaScript CI checks.
+author: Aegis contributors
+inputs:
+  config-path:
+    description: Path to aegis.config.json
+    default: aegis.config.json
+  mode:
+    description: report or draft-pr
+    default: report
+  max-attempts:
+    description: Maximum semantic repair attempts
+    default: "3"
+  model:
+    description: OpenAI model identifier
+    default: gpt-5.6
+  github-token:
+    description: Token used only by the publisher outside the sandbox
+    required: false
+  openai-api-key:
+    description: OpenAI API key; never forwarded to repository commands
+    required: false
+outputs:
+  status:
+    description: passed, repaired, unrepaired, report-only, or error
+  run-id:
+    description: Aegis run identifier
+  changed-files:
+    description: JSON array of changed files
+  patch-path:
+    description: Path to the validated patch
+  report-path:
+    description: Path to the Markdown report
+  pull-request-url:
+    description: Draft pull request URL when published
+runs:
+  using: node24
+  main: packages/action/dist/index.js
+branding:
+  icon: shield
+  color: purple

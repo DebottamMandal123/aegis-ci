@@ -1,0 +1,6 @@
+{
+  "name": "aegis-yarn-fixture",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "yarn@4.9.2"
+}

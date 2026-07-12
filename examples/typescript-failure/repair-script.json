@@ -1,0 +1,9 @@
+[
+  {
+    "type": "patch_proposal",
+    "diagnosis": "A string literal is assigned to a number declaration.",
+    "patch": "diff --git a/src/value.ts b/src/value.ts\n--- a/src/value.ts\n+++ b/src/value.ts\n@@ -1 +1 @@\n-export const answer: number = \"forty-two\";\n+export const answer: number = 42;\n",
+    "changedFiles": ["src/value.ts"],
+    "verificationRationale": "The initializer now matches the declared number type."
+  }
+]

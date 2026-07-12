@@ -1,0 +1,12 @@
+{
+  "name": "aegis-jest-failure",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.7.0",
+  "scripts": {
+    "test": "jest --runInBand"
+  },
+  "devDependencies": {
+    "jest": "^30.4.2"
+  }
+}

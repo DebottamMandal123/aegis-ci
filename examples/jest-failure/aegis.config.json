@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "checks": [{ "name": "test", "command": "pnpm test", "timeoutSeconds": 120 }],
+  "repair": {
+    "maxAttempts": 3,
+    "maxChangedFiles": 10,
+    "maxPatchBytes": 100000,
+    "allowedGlobs": ["src/**", "tests/**"],
+    "deniedGlobs": ["package.json", "pnpm-lock.yaml", ".env*"]
+  },
+  "provider": { "name": "scripted", "model": "fixture", "reasoningEffort": "medium" }
+}

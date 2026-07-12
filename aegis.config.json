@@ -1,0 +1,48 @@
+{
+  "$schema": "./packages/core/schema/aegis.schema.json",
+  "version": 1,
+  "checks": [
+    { "name": "typecheck", "command": "pnpm typecheck", "timeoutSeconds": 300 },
+    { "name": "lint", "command": "pnpm lint", "timeoutSeconds": 300 },
+    { "name": "test", "command": "pnpm test", "timeoutSeconds": 300 }
+  ],
+  "repair": {
+    "maxAttempts": 3,
+    "maxChangedFiles": 10,
+    "maxPatchBytes": 100000,
+    "allowedGlobs": [
+      "packages/*/src/**",
+      "benchmarks/**",
+      "**/*.test.*",
+      "**/*.config.*",
+      "tsconfig*.json"
+    ],
+    "deniedGlobs": [
+      ".github/**",
+      ".env*",
+      "**/*.lock",
+      "package.json",
+      "pnpm-workspace.yaml",
+      "dist/**",
+      "coverage/**",
+      ".git/**"
+    ]
+  },
+  "context": {
+    "maxFiles": 20,
+    "maxBytes": 120000,
+    "fullFileMaxBytes": 8192,
+    "excerptLines": 80,
+    "forwardDepth": 2,
+    "reverseDepth": 1
+  },
+  "sandbox": {
+    "image": "aegis-sandbox:node24",
+    "networkDuringChecks": "none",
+    "cpus": 2,
+    "memoryMb": 2048,
+    "pidsLimit": 256,
+    "timeoutSeconds": 600
+  },
+  "provider": { "name": "openai", "model": "gpt-5.6", "reasoningEffort": "medium" }
+}

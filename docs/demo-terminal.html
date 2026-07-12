@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Aegis v1 verification</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+        background: #07101f;
+        color: #e5edf9;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        scrollbar-width: none;
+      }
+      html::-webkit-scrollbar {
+        display: none;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 56px;
+        background:
+          radial-gradient(circle at 15% 0%, rgba(48, 195, 160, 0.15), transparent 36%),
+          radial-gradient(circle at 100% 10%, rgba(105, 124, 255, 0.17), transparent 35%), #07101f;
+      }
+      main {
+        width: min(1180px, 100%);
+        margin: 0 auto;
+      }
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        margin-bottom: 28px;
+      }
+      h1 {
+        margin: 0;
+        font-size: 42px;
+        letter-spacing: -0.04em;
+      }
+      header p {
+        margin: 8px 0 0;
+        color: #9eb0ca;
+        font-size: 18px;
+      }
+      .badge {
+        border: 1px solid rgba(65, 221, 178, 0.45);
+        background: rgba(30, 174, 137, 0.13);
+        color: #73f0c7;
+        border-radius: 999px;
+        padding: 9px 14px;
+        font-weight: 700;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 22px;
+      }
+      .terminal {
+        overflow: hidden;
+        border: 1px solid #263653;
+        border-radius: 16px;
+        background: rgba(6, 13, 25, 0.94);
+        box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 16px;
+        border-bottom: 1px solid #263653;
+        color: #91a5c4;
+        font-size: 13px;
+      }
+      .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #ff6b78;
+      }
+      .dot:nth-child(2) {
+        background: #ffc65a;
+      }
+      .dot:nth-child(3) {
+        background: #43d99a;
+        margin-right: 7px;
+      }
+      pre {
+        min-height: 310px;
+        margin: 0;
+        padding: 23px;
+        color: #d7e2f3;
+        font:
+          14px/1.62 "Cascadia Code",
+          "SFMono-Regular",
+          Consolas,
+          monospace;
+        white-space: pre-wrap;
+      }
+      .prompt {
+        color: #72e7c1;
+      }
+      .pass {
+        color: #72e7c1;
+        font-weight: 700;
+      }
+      .muted {
+        color: #8498b7;
+      }
+      footer {
+        margin-top: 22px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+      }
+      .metric {
+        border: 1px solid #263653;
+        border-radius: 13px;
+        padding: 17px;
+        background: rgba(13, 25, 45, 0.76);
+      }
+      .metric strong {
+        display: block;
+        font-size: 25px;
+        color: #fff;
+      }
+      .metric span {
+        color: #91a5c4;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <h1>Aegis v1 verification</h1>
+          <p>Hardened repair engine · Node 24 · immutable validation</p>
+        </div>
+        <div class="badge">ALL LOCAL GATES PASS</div>
+      </header>
+      <section class="grid">
+        <article class="terminal">
+          <div class="bar">
+            <i class="dot"></i><i class="dot"></i><i class="dot"></i> aegis --help
+          </div>
+          <pre><span class="prompt">$</span> aegis --help
+Usage: aegis [options] [command]
+
+Hardened self-healing CI for JavaScript and TypeScript
+
+Commands:
+  init [options]
+  check [options]
+  repair [options]
+  explain [options] &lt;run-id&gt;
+
+<span class="pass">✓ 17 test files · 123 tests passed</span>
+<span class="muted">✓ lint · typecheck · format · build · package</span></pre>
+        </article>
+        <article class="terminal">
+          <div class="bar">
+            <i class="dot"></i><i class="dot"></i><i class="dot"></i> pnpm benchmark
+          </div>
+          <pre><span class="prompt">$</span> pnpm benchmark
+
+Scenario                          Result   Metric
+────────────────────────────────  ──────   ─────────
+Import-graph target discovery     <span class="pass">pass</span>     242.08 ms
+Patch policy validation           <span class="pass">pass</span>       7.33 ms
+Context budget                    <span class="pass">pass</span>     437 bytes
+Validated demo repair             <span class="pass">pass</span>     424.24 ms
+Two-attempt orchestration         <span class="pass">pass</span>     918.23 ms
+
+<span class="pass">✓ immutable retry baseline verified</span>
+<span class="pass">✓ protected test edits remain report-only</span></pre>
+        </article>
+      </section>
+      <footer>
+        <div class="metric"><strong>5</strong><span>credential-free repair demos</span></div>
+        <div class="metric"><strong>4</strong><span>package-manager fixtures</span></div>
+        <div class="metric"><strong>0</strong><span>credentials passed to sandbox</span></div>
+      </footer>
+    </main>
+  </body>
+</html>

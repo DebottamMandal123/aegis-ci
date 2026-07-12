@@ -1,0 +1,9 @@
+[
+  {
+    "type": "patch_proposal",
+    "diagnosis": "normalize removes the first valid character after trimming.",
+    "patch": "diff --git a/src/helper.js b/src/helper.js\n--- a/src/helper.js\n+++ b/src/helper.js\n@@ -1,3 +1,3 @@\n export function normalize(value) {\n-  return value.trim().toLowerCase().slice(1);\n+  return value.trim().toLowerCase();\n }\n",
+    "changedFiles": ["src/helper.js"],
+    "verificationRationale": "The helper now preserves the normalized first character."
+  }
+]

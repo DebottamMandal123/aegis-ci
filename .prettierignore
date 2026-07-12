@@ -1,0 +1,8 @@
+node_modules/
+.pnpm-store/
+**/dist/
+**/lib/
+coverage/
+.aegis/
+pnpm-lock.yaml
+examples/*/pnpm-lock.yaml

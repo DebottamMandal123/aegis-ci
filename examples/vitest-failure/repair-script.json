@@ -1,0 +1,9 @@
+[
+  {
+    "type": "patch_proposal",
+    "diagnosis": "The multiply implementation adds its operands.",
+    "patch": "diff --git a/src/multiply.js b/src/multiply.js\n--- a/src/multiply.js\n+++ b/src/multiply.js\n@@ -1,3 +1,3 @@\n export function multiply(left, right) {\n-  return left + right;\n+  return left * right;\n }\n",
+    "changedFiles": ["src/multiply.js"],
+    "verificationRationale": "The implementation now performs multiplication as tested."
+  }
+]

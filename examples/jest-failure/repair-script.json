@@ -1,0 +1,9 @@
+[
+  {
+    "type": "patch_proposal",
+    "diagnosis": "The sum implementation subtracts its right operand.",
+    "patch": "diff --git a/src/sum.js b/src/sum.js\n--- a/src/sum.js\n+++ b/src/sum.js\n@@ -1,5 +1,5 @@\n function sum(left, right) {\n-  return left - right;\n+  return left + right;\n }\n \n module.exports = { sum };\n",
+    "changedFiles": ["src/sum.js"],
+    "verificationRationale": "The implementation now matches the asserted addition behavior."
+  }
+]
