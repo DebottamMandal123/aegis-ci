@@ -9,3 +9,12 @@ coverage/
 !.env.example
 .DS_Store
 Thumbs.db
+# Local Codex and verification artifacts
+/work/
+/outputs/
+/.agents/
+/.codex/
+
+# Keep the bundled GitHub Action
+!packages/action/dist/
+!packages/action/dist/**
